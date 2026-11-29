@@ -5,14 +5,14 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  gap: var(--space-md);
+  padding: var(--panel-inset);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--rounded-surface);
 }
 .card + .card {
-  margin-top: 16px;
+  margin-top: var(--space-md);
 }
 /* 화면 전체 오류의 자리. 오류가 없으면 자리를 차지하지 않는다. 요소는 남겨 두어 오류가 생기면 바로 읽힌다. */
 .alertSlot:empty {

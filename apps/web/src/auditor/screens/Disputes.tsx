@@ -41,9 +41,9 @@ import {
   Notice,
   Stat,
   TableScroll,
-  type Tone,
 } from "../../shared/components.tsx";
 import { dateTime } from "../../shared/format.ts";
+import { STATUS_TONES, VERIFICATION_TONES } from "../../shared/sales.ts";
 import ui from "../../shared/ui.module.css";
 import local from "../auditor.module.css";
 import { LedgerGate } from "../components.tsx";
@@ -62,18 +62,12 @@ import {
   saleSignals,
   short,
   STATUS_LABELS,
-  STATUS_TONES,
   won,
 } from "../format.ts";
 import type { Ledger } from "../useLedger.ts";
 
 const s = { ...ui, ...local };
 
-const OUTCOME_TONES: Record<VerifyOutcome, Tone> = {
-  match: "success",
-  mismatch: "warning",
-  missing: "neutral",
-};
 const OUTCOME_TEXT: Record<VerifyOutcome, string> = {
   match: "대조한 모든 항목이 원장 기록과 같습니다.",
   mismatch: "일부 항목이 원장 기록과 다릅니다. 확인 필요 항목을 보세요.",
@@ -563,7 +557,9 @@ function SaleSummary({
           <SearchX className={s.neutralIcon} />
         )}
         <div>
-          <Badge tone={OUTCOME_TONES[outcome]}>{OUTCOME_LABELS[outcome]}</Badge>
+          <Badge tone={VERIFICATION_TONES[outcome]}>
+            {OUTCOME_LABELS[outcome]}
+          </Badge>
           <h2>
             {sale
               ? productName(snapshot, sale.productId, sale.productVersion)
@@ -902,9 +898,7 @@ function DiagnosisPanel({
             >
               <td>
                 {diagnosis.attempt}회차{" "}
-                {diagnosis.attempt === saleAttempt && (
-                  <Badge tone="subscribed">청약 회차</Badge>
-                )}
+                {diagnosis.attempt === saleAttempt && <Badge>청약 회차</Badge>}
               </td>
               <td>{profileLabel(diagnosis.profile)}</td>
               <td>{gradeLabel(diagnosis.limit)}까지</td>

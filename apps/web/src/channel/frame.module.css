@@ -6,6 +6,7 @@
  * 키보드로 옮긴 초점이 머리글이나 탭 막대 뒤에 가리지 않는다. 단계 머리글과 동작 막대는 flow.module.css가 더한다.
  */
 :global(html) {
+  --channel-gutter: var(--space-lg);
   /* 탭: 위아래 여백 16px + 아이콘 22px + 사이 3px + 탭 이름 한 줄 + 2px */
   --tabs-height: calc(43px + var(--type-caption) * 1.6);
   --chrome-top: 0px;
@@ -39,8 +40,10 @@
 }
 /* 아래 여백은 고정한 탭 막대 높이 + 40px이다. */
 .main {
-  padding: 24px 24px
-    calc(var(--tabs-height) + 41px + env(safe-area-inset-bottom));
+  padding: var(--space-lg) var(--channel-gutter)
+    calc(
+      var(--tabs-height) + 1px + var(--space-wide) + env(safe-area-inset-bottom)
+    );
 }
 .main h1 {
   font-size: var(--type-title-lg);
@@ -109,6 +112,6 @@
     position: static;
   }
   .main {
-    padding-bottom: 24px;
+    padding-bottom: var(--space-lg);
   }
 }

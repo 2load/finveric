@@ -20,6 +20,7 @@ import {
 } from "../../shared/components.tsx";
 import type { useDeploymentConfig } from "../../shared/deployment.ts";
 import { dateTime, networkName } from "../../shared/format.ts";
+import { VERIFICATION_TONES } from "../../shared/sales.ts";
 import ui from "../../shared/ui.module.css";
 import s from "./customer.module.css";
 
@@ -27,17 +28,14 @@ import s from "./customer.module.css";
 const OUTCOMES = {
   match: {
     badge: "일치",
-    tone: "success",
     title: "가입 기록과 일치해요",
   },
   mismatch: {
     badge: "불일치",
-    tone: "warning",
     title: "가입 기록과 일치하지 않아요",
   },
   missing: {
     badge: "기록 없음",
-    tone: "neutral",
     title: "이 번호의 가입 기록을 찾지 못했어요",
   },
 } as const;
@@ -309,7 +307,9 @@ export function CustomerVerify({
               )}
             </span>
             <div>
-              <Badge tone={outcome.tone}>{outcome.badge}</Badge>
+              <Badge tone={VERIFICATION_TONES[result.outcome]}>
+                {outcome.badge}
+              </Badge>
               <h2>{outcome.title}</h2>
               <p>
                 {result.outcome === "match"

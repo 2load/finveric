@@ -127,11 +127,13 @@ function ChannelRedirect() {
 /**
  * 화면이 부르는 처리. 실패하면 오류를 보여 주고 undefined를 돌려준다.
  * done을 주면 끝난 뒤 상태 줄에 넣어 화면 낭독기가 읽는다.
+ * onCommitted는 처리 응답을 목록 갱신보다 먼저 반영한다. 이후 조회에 실패해도 처리 결과를 돌려준다.
  */
 export type Run = <T>(
   name: string,
   operation?: () => Promise<T>,
   done?: string,
+  onCommitted?: (result: T) => void,
 ) => Promise<T | undefined>;
 
 /**
@@ -159,6 +161,15 @@ export function App() {
   const [signalLoad, setSignalLoad] = useState<LoadState>("loading");
   const signalRequest = useRef<Promise<void>>(undefined);
   const [apiKeys, setApiKeys] = useState<ApiKeyDto[]>([]);
+  const apiKeyRevision = useRef(0);
+  const applyApiKey = (updated: ApiKeyDto) => {
+    apiKeyRevision.current += 1;
+    setApiKeys((keys) =>
+      keys.some((key) => key.id === updated.id)
+        ? keys.map((key) => (key.id === updated.id ? updated : key))
+        : [updated, ...keys],
+    );
+  };
   const [load, setLoad] = useState<LoadState>("loading");
   const showSignals =
     location.pathname === "/" ||
@@ -183,6 +194,7 @@ export function App() {
       configRef.current = current;
       setConfig(current);
     }
+    const keyRevision = apiKeyRevision.current;
     const [newRules, newProducts, newSales, newTraces, newCustomer, newKeys] =
       await Promise.all([
         api<RuleEntryDto[]>("/rules"),
@@ -199,7 +211,8 @@ export function App() {
     setSales(newSales);
     setTraces(newTraces);
     setCustomer(newCustomer);
-    setApiKeys(newKeys);
+    // 키 처리 전에 시작한 조회가 발급·폐기 결과를 덮어쓰지 않게 한다.
+    if (keyRevision === apiKeyRevision.current) setApiKeys(newKeys);
     setLoad("ready");
     setNeedsCode(false);
     // 읽기에 성공하면 앞선 읽기 실패의 오류를 지운다. 처리 실패의 오류는 그대로 둔다.
@@ -271,16 +284,28 @@ export function App() {
     setFailure(undefined);
   }, [route]);
 
-  const run: Run = async (name, operation, done) => {
+  const run: Run = async (name, operation, done, onCommitted) => {
     if (busy) return undefined;
     setBusy(name);
     setFailure(undefined);
     setNotice("");
     try {
       const result = await operation?.();
-      await reload();
+      const committed = onCommitted !== undefined && result !== undefined;
+      if (committed) onCommitted(result);
+      await reload().then(
+        () => setAccessError(""),
+        async (e: unknown) => {
+          if (!committed) throw e;
+          setFailure({
+            message: "API 키 처리는 완료했습니다. 목록을 갱신하지 못했습니다.",
+            load: true,
+          });
+          noteAccess(e);
+          await refresh();
+        },
+      );
       if (showSignals) void refreshSignals();
-      setAccessError("");
       if (done) setNotice(done);
       return result;
     } catch (e) {
@@ -426,7 +451,13 @@ export function App() {
         <Route
           path="/keys"
           element={
-            <ApiKeys keys={apiKeys} load={load} busy={!!busy} run={run} />
+            <ApiKeys
+              keys={apiKeys}
+              load={load}
+              busy={!!busy}
+              run={run}
+              applyKey={applyApiKey}
+            />
           }
         />
         <Route path="/channel/*" element={<ChannelRedirect />} />

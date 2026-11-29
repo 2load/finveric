@@ -13,6 +13,7 @@ import {
   type Tone,
 } from "../../shared/components.tsx";
 import { dateTime } from "../../shared/format.ts";
+import { STATUS_TONES } from "../../shared/sales.ts";
 import ui from "../../shared/ui.module.css";
 import local from "../auditor.module.css";
 import { LedgerGate, Ratio } from "../components.tsx";
@@ -72,7 +73,7 @@ function ledgerEvents(snapshot: LedgerSnapshot): LedgerEvent[] {
       name: "청약",
       subject,
       to,
-      tone: "subscribed",
+      tone: "neutral",
     });
     if (sale.confirmed)
       events.push({
@@ -80,7 +81,7 @@ function ledgerEvents(snapshot: LedgerSnapshot): LedgerEvent[] {
         name: "가입 확정",
         subject,
         to,
-        tone: "success",
+        tone: STATUS_TONES.confirmed,
       });
     if (sale.withdrawn)
       events.push({
@@ -88,7 +89,7 @@ function ledgerEvents(snapshot: LedgerSnapshot): LedgerEvent[] {
         name: "철회",
         subject,
         to,
-        tone: "danger",
+        tone: STATUS_TONES.withdrawn,
       });
     if (sale.settlement)
       events.push({

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { FileText } from "lucide-react";
 import { SIGNAL_KINDS, SIGNAL_LABELS, type Deployment } from "@finveric/core";
 import { ledgerReadCode } from "@finveric/core/ledger";
-import { OUTCOME_LABELS, type VerifyOutcome } from "@finveric/core/verify";
+import { OUTCOME_LABELS } from "@finveric/core/verify";
 import { Button } from "../../shared/button.tsx";
 import {
   Disclosure,
@@ -14,9 +14,9 @@ import {
   Notice,
   Stat,
   TableScroll,
-  type Tone,
 } from "../../shared/components.tsx";
 import { dateTime } from "../../shared/format.ts";
+import { VERIFICATION_TONES } from "../../shared/sales.ts";
 import ui from "../../shared/ui.module.css";
 import local from "../auditor.module.css";
 import { Ratio } from "../components.tsx";
@@ -26,11 +26,6 @@ import { ReportDownloads } from "../ReportDownloads.tsx";
 import type { Ledger } from "../useLedger.ts";
 
 const s = { ...ui, ...local };
-const OUTCOME_TONES: Record<VerifyOutcome, Tone> = {
-  match: "success",
-  mismatch: "warning",
-  missing: "neutral",
-};
 
 /** 보고서. 범위 안의 판매 건을 브라우저에서 독립 검증하고 JSON·CSV로 내려받는다. */
 export function Report({
@@ -283,7 +278,7 @@ function ReportTable({ report }: { report: AuditReport }) {
                 </td>
                 <td>{sale.status}</td>
                 <td>
-                  <Badge tone={OUTCOME_TONES[sale.outcome]}>
+                  <Badge tone={VERIFICATION_TONES[sale.outcome]}>
                     {sale.outcomeLabel}
                   </Badge>
                 </td>

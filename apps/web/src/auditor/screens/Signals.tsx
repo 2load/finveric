@@ -157,7 +157,7 @@ function SignalList({ snapshot }: { snapshot: LedgerSnapshot }) {
                         </Link>
                       )}
                     </td>
-                    <td>
+                    <td className={s.signalProduct}>
                       {signal.saleId ? (
                         <>
                           <code title={signal.saleId}>

@@ -137,17 +137,17 @@ export function Catalog({
         {filtered.map(({ product }) => {
           const { document } = product;
           const name = productName(document);
-          const [Icon, tone] = ICONS[document.type];
+          const [Icon, symbolClass] = ICONS[document.type];
           const enrollLabel = enroll.same(product.id)
             ? "가입 이어 하기"
             : "가입하기";
           return (
             <article className={s.fundCard} key={product.id}>
               <div className={s.cardTop}>
-                <div className={`${s.symbol} ${tone}`}>
+                <div className={`${s.symbol} ${symbolClass}`}>
                   <Icon size={27} />
                 </div>
-                <Badge tone={document.riskGrade <= 2 ? "warning" : "info"}>
+                <Badge tone={document.riskGrade <= 2 ? "warning" : "neutral"}>
                   {gradeName(document.riskGrade)}
                 </Badge>
               </div>

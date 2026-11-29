@@ -1,4 +1,4 @@
-// 판매사 콘솔(client)과 증권사 앱 예시(channel)가 함께 쓰는 판매 건·상품·기준 표시 계산.
+// 판매 건·상품·기준과 대조 결과의 공통 표시 계산.
 // 판정(적합·녹취 대상·투자성향)과 위험 신호는 core를 쓴다. 여기서 다시 계산하지 않는다.
 import {
   PROFILE_NAMES,
@@ -12,6 +12,7 @@ import type {
   SaleDto,
   TraceDto,
 } from "@finveric/core/api";
+import type { VerifyOutcome } from "@finveric/core/verify";
 import type { Tone } from "./components.tsx";
 
 export type Sale = SaleDto;
@@ -126,6 +127,11 @@ export const STATUS_TONES: Readonly<Record<StatusKey, Tone>> = {
   cooling: "cooling",
   confirmed: "success",
   withdrawn: "danger",
+};
+export const VERIFICATION_TONES: Readonly<Record<VerifyOutcome, Tone>> = {
+  match: "success",
+  mismatch: "warning",
+  missing: "neutral",
 };
 /** 화면에 쓰는 판매 건 상태. 원장 상태에 승인 대기와 숙려 중을 더한다. */
 export function statusKey(sale: Sale, now: number): StatusKey {

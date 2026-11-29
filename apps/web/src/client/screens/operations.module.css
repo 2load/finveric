@@ -160,27 +160,24 @@
 }
 /* 판매·검토 */
 .salesTable {
-  margin: 20px 0 24px;
+  margin: var(--space-lg) 0;
 }
 /* 판매 건 기록(왼쪽)과 관리자 승인·타임라인(오른쪽). 두 열의 높이가 비슷하다. */
 .reviewGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--space-lg);
   align-items: start;
 }
 /* 한 열에 패널을 위아래로 쌓는다. */
 .stack {
   display: grid;
-  gap: 24px;
+  gap: var(--space-lg);
   min-width: 0;
 }
 .detailSkeletonCard {
   display: grid;
   gap: 12px;
-}
-.salesTable caption {
-  padding: 16px;
 }
 .timeline {
   list-style: none;
@@ -213,7 +210,7 @@
 .logGrid {
   display: grid;
   grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
-  margin-top: 16px;
+  margin-top: var(--space-lg);
   overflow: hidden;
 }
 .logList {
@@ -258,7 +255,7 @@
   color: var(--muted-foreground);
 }
 .logDetail {
-  padding: 24px;
+  padding: var(--panel-inset);
   min-width: 0;
 }
 @media (hover: hover) {
@@ -290,9 +287,6 @@
   }
 }
 @media (max-width: 640px) {
-  .logDetail {
-    padding: 20px;
-  }
   .logList > button {
     gap: 8px;
     padding: 14px 12px;
@@ -305,5 +299,5 @@
   }
 }
 .reviewModes {
-  margin-block-end: 20px;
+  margin-block-end: var(--space-lg);
 }

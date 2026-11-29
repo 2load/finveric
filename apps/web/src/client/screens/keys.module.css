@@ -39,7 +39,7 @@
   user-select: all;
 }
 .listTitle {
-  padding: 24px 24px 8px;
+  padding: var(--panel-inset) var(--panel-inset) var(--space-md);
 }
 .rowAction {
   text-align: end;

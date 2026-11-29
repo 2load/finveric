@@ -43,6 +43,7 @@ import {
   Notice,
 } from "../../shared/components.tsx";
 import { dateTime, won } from "../../shared/format.ts";
+import { StatusBadge } from "../../shared/sale-components.tsx";
 import {
   activeRule,
   confirmedTrace,
@@ -52,6 +53,7 @@ import {
   productName,
   profileName,
   saleProduct,
+  STATUS_TONES,
   type Sale,
 } from "../../shared/sales.ts";
 import ui from "../../shared/ui.module.css";
@@ -380,7 +382,7 @@ export function Enrollment({
       stage: "증명서",
       label: "증명서",
       title: "가입이 확정됐어요",
-      badge: <Badge tone="success">가입 확정</Badge>,
+      badge: <Badge tone={STATUS_TONES.confirmed}>가입 확정</Badge>,
       content: (
         <>
           <p className={s.intro}>
@@ -460,7 +462,7 @@ export function Enrollment({
       stage: "최종 확인",
       label: "철회",
       title: "청약을 철회했어요",
-      badge: <Badge tone="danger">철회</Badge>,
+      badge: <StatusBadge sale={sale} now={now} />,
       content: (
         <p className={s.intro}>
           최종 확인 전에 철회해서 가입하지 않았어요. 철회 기록도 함께 보관돼요.
@@ -479,7 +481,7 @@ export function Enrollment({
       stage: "진단",
       label: "중단",
       title: "가입을 중단했어요",
-      badge: <Badge>중단</Badge>,
+      badge: <StatusBadge sale={sale} now={now} />,
       content: (
         <p className={s.intro}>
           진단 기록은 남아요. 다시 가입할 때 최근 진단 결과로 이어 가거나 다시
@@ -503,11 +505,7 @@ export function Enrollment({
       title: cooling
         ? "가입 요청을 받았어요"
         : "마지막으로 가입 의사를 확인해요",
-      badge: (
-        <Badge tone={cooling ? "cooling" : "subscribed"}>
-          {cooling ? "숙려 중" : "확인 대기"}
-        </Badge>
-      ),
+      badge: <StatusBadge sale={sale} now={now} />,
       content: (
         <>
           {ends && cooling ? (
@@ -914,7 +912,7 @@ export function Enrollment({
       stage: "녹취",
       label: "녹취 동의",
       title: "가입 과정을 녹취해요",
-      badge: <Badge tone="info">녹취 대상</Badge>,
+      badge: <Badge>녹취 대상</Badge>,
       back: () => update({ phase: "cards", card: lastCard }),
       content: (
         <>
@@ -1011,7 +1009,13 @@ export function Enrollment({
                   </div>
                 </div>
               ) : (
-                <div className={s.approval}>
+                <div
+                  className={
+                    sale?.submissionPending
+                      ? s.approval
+                      : `${s.approval} ${s.approvalPending}`
+                  }
+                >
                   <LoaderCircle size={22} className={s.spin} />
                   <div>
                     <strong>판매사 관리자가 진단 이력을 확인하고 있어요</strong>

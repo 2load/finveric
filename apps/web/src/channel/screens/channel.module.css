@@ -1,14 +1,14 @@
 /* 증권사 앱 예시의 화면. 본문은 최대 480px 한 열이다(frame.module.css). */
 .stack {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 /* 상품 찾기 */
 .tools {
   display: grid;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 12px;
+  gap: var(--space-compact);
+  margin-bottom: var(--space-compact);
+  padding: var(--space-compact);
   background: var(--muted);
   border-radius: var(--rounded-surface);
 }
@@ -41,7 +41,7 @@
 }
 .catalog {
   display: grid;
-  gap: 16px;
+  gap: var(--space-md);
 }
 .fundCard {
   position: relative;
@@ -50,7 +50,7 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--rounded-surface);
-  padding: 20px;
+  padding: var(--panel-inset);
 }
 .catalogSkeleton {
   gap: 16px;
@@ -89,9 +89,11 @@
   width: 44px;
   height: 44px;
   border-radius: var(--rounded-surface);
-  background: var(--primary-surface);
   display: grid;
   place-items: center;
+}
+.symbolEls {
+  background: var(--primary-surface);
   color: var(--primary);
 }
 .symbolFund {
@@ -246,9 +248,9 @@
 .approval {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin: 0 0 16px;
-  padding: 16px;
+  gap: var(--space-compact);
+  margin: 0 0 var(--space-md);
+  padding: var(--space-md);
   border-radius: var(--rounded-surface);
   background: var(--primary-surface);
   color: var(--primary);
@@ -266,9 +268,13 @@
   color: var(--muted-foreground);
   font-size: var(--type-ui);
 }
+.approvalPending {
+  background: var(--warning-surface);
+  color: var(--warning);
+}
 .approvalDone {
-  background: var(--success-surface);
-  color: var(--success);
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 .flowFoot {
   font-size: var(--type-ui);
@@ -299,7 +305,7 @@
 .certificate {
   border: 1px solid var(--border);
   border-radius: var(--rounded-surface);
-  padding: 4px 18px;
+  padding: var(--space-xs) var(--panel-inset);
   margin: 8px 0 12px;
 }
 .certificateHead {
@@ -314,11 +320,11 @@
   display: grid;
   gap: 2px;
   justify-items: center;
-  background: var(--primary-surface);
+  background: var(--status-cooling-surface);
   border-radius: var(--rounded-surface);
   padding: 18px;
   margin: 4px 0 8px;
-  color: var(--primary);
+  color: var(--status-cooling);
 }
 .countdown span {
   font-size: var(--type-ui);

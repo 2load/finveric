@@ -17,8 +17,7 @@ const STYLE = `
   --primary-foreground: #ffffff;
   --primary-hover: #1747b2;
   --primary-surface: #edf4ff;
-  /* 메서드 색. GET 파랑(primary), POST 초록(Stripe·Scalar 관례).
-     POST 초록은 성공 색(#116149, 색상 162°)과 다른 연두 계열(104°)이라 상태 배지와 구분된다. */
+  /* POST 메서드 전용 색 */
   --method-post: #217005;
   --method-post-surface: #eef7e9;
   --ring: #1c52bc;
@@ -33,6 +32,18 @@ const STYLE = `
   --scrollbar: #818b99;
   --rounded-control: 10px;
   --rounded-surface: 16px;
+  /* 여백 값과 화면별 시작선은 DESIGN.md와 같다. */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-compact: 12px;
+  --space-md: 16px;
+  --space-inset: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-wide: 40px;
+  --page-gutter: var(--space-wide);
+  --page-top: var(--space-wide);
+  --panel-inset: var(--space-lg);
   /* 글자 크기와 줄 높이. apps/web/src/shared/theme.css의 --type-* 값과 같다. 이 화면은 그 파일을 가져올 수 없어 값을 옮겨 둔다. */
   --type-caption: 0.75rem;
   --type-ui: 0.875rem;
@@ -220,20 +231,20 @@ p code, li code, dd code, td code, th code {
 .toc-group .method { min-width: 44px; text-align: center; }
 .toc-group li a > span:last-child { min-inline-size: 0; }
 
-main { width: 100%; max-width: 960px; padding: 32px 16px 80px; min-width: 0; }
+main { width: 100%; max-width: 960px; padding: var(--page-top) var(--page-gutter) 80px; min-width: 0; }
 h1 { font-size: var(--type-page); letter-spacing: -0.02em; }
 .lead { margin-top: 12px; color: var(--muted-foreground); max-width: 72ch; }
-.overview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+.overview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-inset); }
 .overview-actions a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .overview-actions .try-send { text-decoration: none; }
-.intro { margin-top: 28px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.intro { margin-top: var(--space-lg); display: grid; gap: var(--space-lg); grid-template-columns: minmax(0, 1fr); }
 .overview-connection, .overview-steps, .overview-details {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--rounded-surface);
 }
 .overview-connection { display: grid; grid-template-columns: minmax(0, 1fr); }
-.overview-connection section { padding: 16px 20px; min-width: 0; }
+.overview-connection section { padding: var(--panel-inset); min-width: 0; }
 .overview-connection section + section { border-block-start: 1px solid var(--border); }
 .overview-address { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .overview-address code { min-width: 0; overflow-wrap: anywhere; }
@@ -241,14 +252,14 @@ h1 { font-size: var(--type-page); letter-spacing: -0.02em; }
 .intro h2 { font-size: var(--type-title); margin-bottom: 8px; }
 .intro p, .errors li { max-width: 72ch; }
 .intro p + p { margin-top: 8px; }
-.overview-steps { margin: 0; padding: 0 20px 0 44px; }
+.overview-steps { margin: 0; padding-block: 0; padding-inline: calc(var(--panel-inset) + var(--space-lg)) var(--panel-inset); }
 .overview-steps li { padding: 14px 0 14px 4px; }
 .overview-steps li + li { border-top: 1px solid var(--border); }
 .overview-steps li::marker { color: var(--primary); font-weight: 600; }
 .overview-steps h3, .overview-details h2 { font-size: var(--type-body); }
 .overview-steps p, .overview-details p { margin-top: 4px; }
-.overview-details summary { padding: 12px 20px; min-height: 44px; cursor: pointer; font-weight: 600; }
-.overview-details section { padding: 0 20px 16px; }
+.overview-details summary { padding: var(--space-compact) var(--panel-inset); min-height: 44px; cursor: pointer; font-weight: 600; }
+.overview-details section { padding: 0 var(--panel-inset) var(--space-md); }
 
 .status-line { margin-top: 32px; color: var(--muted-foreground); }
 .status-line.error {
@@ -292,11 +303,11 @@ li code.op-index-path { background: none; padding: 0; }
 .op-index .badge { grid-column: 2; justify-self: start; }
 
 .op {
-  margin-top: 20px;
+  margin-top: var(--space-lg);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--rounded-surface);
-  padding: 20px 16px;
+  padding: var(--panel-inset);
   min-width: 0;
 }
 .op-main, .op-code { min-width: 0; }
@@ -312,8 +323,7 @@ li code.op-index-path { background: none; padding: 0; }
 .block { margin-top: 20px; }
 .block > h4 { font-size: var(--type-detail); color: var(--muted-foreground); font-weight: 600; margin-bottom: 8px; }
 
-/* 메서드는 종류다. 상태 색(성공·주의·실패)을 쓰지 않는다. GET 파랑, POST 초록(Stripe·Scalar 관례).
-   POST 초록은 성공 색(#116149, 색상 162°)과 다른 연두 계열(104°)이라 상태 배지와 구분된다. */
+/* GET은 기본 파랑, POST는 메서드 전용 연두다. */
 .method {
   display: inline-block;
   flex-shrink: 0;
@@ -343,7 +353,14 @@ li code.op-index-path { background: none; padding: 0; }
 }
 .badge.req, .badge.auth { color: var(--foreground); font-weight: 600; }
 /* 응답 상태 코드는 실제 상태다. 성공·주의·실패 색을 쓴다. */
-.code-status { font: 600 var(--type-ui)/1 var(--mono); padding: 4px 6px; border-radius: 5px; white-space: nowrap; }
+.code-status {
+  font: 600 var(--type-ui)/1 var(--mono);
+  padding: 4px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
 .code-status.ok { background: var(--success-surface); color: var(--success); }
 .code-status.client { background: var(--warning-surface); color: var(--warning); }
 .code-status.server { background: var(--destructive-surface); color: var(--destructive); }
@@ -367,7 +384,7 @@ li code.op-index-path { background: none; padding: 0; }
 }
 .nested > :not(summary) { margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--muted); }
 .note { font-size: var(--type-detail); color: var(--muted-foreground); }
-.try-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.try-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .try-route {
   display: flex;
   align-items: flex-start;
@@ -378,7 +395,7 @@ li code.op-index-path { background: none; padding: 0; }
   background: var(--background);
 }
 .try-route code { min-width: 0; overflow-wrap: anywhere; font-size: var(--type-ui); }
-.try-field { display: grid; gap: 4px; min-width: 0; font-size: var(--type-detail); }
+.try-field { display: grid; gap: var(--space-xs); min-width: 0; font-size: var(--type-detail); }
 .try-field input, .try-field textarea {
   width: 100%;
   min-height: 44px;
@@ -422,13 +439,13 @@ li code.op-index-path { background: none; padding: 0; }
 .errors + .note { margin-top: 10px; }
 
 /* 요청 패널. 좁은 화면에서는 필드 아래에 둔다. */
-.op-code { margin-top: 24px; border: 1px solid var(--border); border-radius: var(--rounded-surface); }
+.op-code { margin-top: var(--space-lg); border: 1px solid var(--border); border-radius: var(--rounded-surface); }
 .op-code .workspace-tabs { margin-bottom: 0; gap: 0; background: var(--background); border-radius: var(--rounded-surface) var(--rounded-surface) 0 0; }
 .workspace-tabs .tab { flex: 1 1 0; min-height: 44px; border-radius: 0; }
 .workspace-tabs .tab:first-child { border-start-start-radius: var(--rounded-surface); }
 .workspace-tabs .tab:last-child { border-start-end-radius: var(--rounded-surface); }
-.workspace-pane { padding: 16px; }
-.code-block + .code-block { margin-top: 24px; }
+.workspace-pane { padding: var(--space-md); }
+.code-block + .code-block { margin-top: var(--space-lg); }
 .code-head {
   display: flex;
   align-items: center;
@@ -518,7 +535,7 @@ pre.code {
 .codes thead th { font-size: var(--type-ui); font-weight: 600; color: var(--muted-foreground); background: var(--muted); white-space: nowrap; }
 .codes tbody:last-child tr:last-child > * { border-bottom: 0; }
 .codes tbody th { font-weight: 400; }
-.codes tbody th code { white-space: nowrap; font-weight: 600; }
+.codes tbody th code { font-weight: 600; }
 /* type 묶음의 머리 행. 묶음 사이를 굵은 선으로 나눈다. */
 .codes tbody + tbody tr.group > * { border-top: 2px solid var(--border); }
 .codes tr.group > th { background: var(--background); }
@@ -557,7 +574,11 @@ pre.code {
   .search input:not(:placeholder-shown) + kbd { display: none; }
 }
 
+@media (max-width: 1150px) {
+  :root { --page-gutter: var(--space-lg); --page-top: var(--space-xl); }
+}
 @media (max-width: 640px) {
+  :root { --page-gutter: var(--space-md); --page-top: var(--space-lg); --panel-inset: var(--space-md); }
   /* iOS Safari가 입력할 때 화면을 확대하지 않게 한다. 누르는 요소는 44px 이상이다. */
   .search input { font-size: var(--type-body); min-height: 44px; }
   .tab, .copy { min-height: 44px; }
@@ -580,19 +601,14 @@ pre.code {
   .cell-label { display: block; font-size: var(--type-caption); font-weight: 600; color: var(--muted-foreground); }
 }
 @media (min-width: 768px) {
-  main { padding: 40px 40px 96px; }
+  main { padding-bottom: 96px; }
   .overview-connection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview-connection section + section { border-block-start: 0; border-inline-start: 1px solid var(--border); }
-  .op { padding: 24px; }
   .op-index a { grid-template-columns: 52px minmax(0, 1fr) auto; }
   .op-index-text { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
   .op-index .badge { grid-column: auto; }
   .codes th:first-child { width: 1%; }
   .statuses { flex-wrap: nowrap; }
-}
-@media (min-width: 896px) {
-  .op { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
-  .op-code { margin-top: 0; }
 }
 @media (min-width: 1024px) {
   .layout { grid-template-columns: clamp(224px, 22vw, 288px) minmax(0, 1fr); }
@@ -610,11 +626,12 @@ pre.code {
   .search { position: sticky; top: -28px; z-index: 1; margin-top: 4px; padding: 12px 0 8px; }
   .toc > summary { display: none; }
   .toc-body { padding-top: 0; }
-  main { padding: 48px clamp(24px, 3vw, 48px) 120px; }
+  main { padding-bottom: 120px; }
 }
 @media (min-width: 1200px) {
-  main { max-width: 1360px; padding: 48px 48px 120px; }
-  .op { gap: 32px; padding: 28px; }
+  main { max-width: 1360px; }
+  .op { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); align-items: start; }
+  .op-code { margin-top: 0; }
 }
 /* 화면 높이가 넉넉할 때만 예시를 붙인다. 붙은 예시가 화면보다 길면 아래가 가려진다. */
 @media (min-width: 1200px) and (min-height: 760px) {
@@ -856,9 +873,13 @@ const SCRIPT = String.raw`
     }
     return { type: type, schema: item.schema, example: example };
   }
-  function statusClass(code) {
-    var n = Number(code);
-    return n < 300 ? "ok" : n < 500 ? "client" : "server";
+  function statusGroup(code) {
+    return Math.floor(Number(code) / 100);
+  }
+  function statusBadge(code, prefix) {
+    var group = statusGroup(code);
+    var tone = group === 2 ? " ok" : group === 4 ? " client" : group === 5 ? " server" : "";
+    return h("span", { class: "code-status" + tone }, (prefix || "") + code);
   }
   // 경로별 오류 표: 이 경로만의 code는 표로, 공통 오류는 그 아래 한 줄로 보여 준다. code는 오류 코드 표로 연결한다.
   function codeLink(code) {
@@ -877,7 +898,7 @@ const SCRIPT = String.raw`
             var item = catalog[code];
             return {
               cells: [
-                h("span", { class: "code-status " + statusClass(item.status) }, String(item.status)),
+                statusBadge(item.status),
                 codeLink(code),
                 item.message,
               ],
@@ -896,16 +917,16 @@ const SCRIPT = String.raw`
     Object.keys(op.responses || {}).forEach(function (code) {
       var response = resolve(spec, op.responses[code]);
       var body = media(response);
-      if (Number(code) < 300) {
+      if (statusGroup(code) === 2) {
         success.push(h("div", { class: "response" },
           h("div", { class: "response-head" },
-            h("span", { class: "code-status ok" }, code),
+            statusBadge(code),
             h("span", null, response.description),
             body ? h("span", { class: "media" }, body.type) : null),
           body ? schemaView(spec, body.schema, []) : null));
       } else {
         other.push(h("li", null,
-          h("span", { class: "code-status " + statusClass(code) }, code),
+          statusBadge(code),
           h("span", null, inline(response.description))));
       }
     });
@@ -1060,7 +1081,7 @@ const SCRIPT = String.raw`
   function responseExample(spec, ctx, op, status) {
     var response = resolve(spec, op.responses[status]) || {};
     var body = media(response);
-    var caption = Number(status) < 300 ? response.description : firstSentence(response.description);
+    var caption = statusGroup(status) === 2 ? response.description : firstSentence(response.description);
     if (!body) return { caption: caption, type: null, text: "본문이 없습니다." };
     var value = body.example !== undefined ? body.example : sample(spec, body.schema, "", [], 0, ctx);
     var json = /json/.test(body.type);
@@ -1332,7 +1353,7 @@ const SCRIPT = String.raw`
         result.code.textContent = text;
         result.pre.hidden = !text;
         fit(result.pre);
-        status.replaceChildren(h("span", { class: "code-status " + statusClass(response.status) }, "HTTP " + response.status));
+        status.replaceChildren(statusBadge(response.status, "HTTP "));
         if (!text) status.append(" · 본문 없음");
       } catch (error) {
         status.classList.add("error");
@@ -1376,7 +1397,7 @@ const SCRIPT = String.raw`
 
     var responseTitle = id + "-response";
     var statuses = Object.keys(op.responses || {});
-    var current = statuses.filter(function (code) { return Number(code) < 300; })[0] || statuses[0];
+    var current = statuses.find(function (code) { return statusGroup(code) === 2; }) || statuses[0];
     var response = codeBox(op.summary + " 응답 예시");
     var caption = h("p", { class: "code-caption" });
     var responseTabs = tabs(id + "-status", responseTitle,
@@ -1387,7 +1408,7 @@ const SCRIPT = String.raw`
       responseTabs.mark(current);
       shown = responseExample(spec, ctx, op, current);
       caption.replaceChildren(
-        h("span", { class: "code-status " + statusClass(current) }, current),
+        statusBadge(current),
         h("span", null, inline(shown.caption || "")));
       if (shown.type) caption.append(h("span", { class: "media" }, shown.type));
       response.code.textContent = shown.text;
@@ -1541,7 +1562,7 @@ const SCRIPT = String.raw`
   }
   function statusBadges(list) {
     return h("span", { class: "statuses" }, list.map(function (status) {
-      return h("span", { class: "code-status " + statusClass(status) }, String(status));
+      return statusBadge(status);
     }));
   }
   // 오류 코드 표: type마다 묶는다. 묶음 머리에 type, HTTP 상태, 뜻, 다음 행동을, 행마다 code를 둔다.

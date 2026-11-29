@@ -54,6 +54,18 @@
   --rounded-surface: 16px;
   --rounded-action: 18px;
 
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-compact: 12px;
+  --space-md: 16px;
+  --space-inset: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-wide: 40px;
+  --page-gutter: var(--space-wide);
+  --page-top: var(--space-wide);
+  --panel-inset: var(--space-lg);
+
   /*
    * 글자 크기. rem이라 브라우저 글자 크기 설정을 따른다(16px = 1rem).
    * theme.css가 tailwindcss를 가져오므로 Tailwind 이름(--text-*, --font-*, --leading-*,
@@ -81,6 +93,19 @@
   font-synthesis-style: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+@media (max-width: 1150px) {
+  :root {
+    --page-gutter: var(--space-lg);
+    --page-top: var(--space-xl);
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: var(--space-md);
+    --page-top: var(--space-lg);
+    --panel-inset: var(--space-md);
+  }
 }
 * {
   box-sizing: border-box;

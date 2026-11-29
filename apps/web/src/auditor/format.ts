@@ -13,7 +13,6 @@ import type {
   LedgerSnapshot,
 } from "@finveric/core/ledger";
 import type { VerificationReference } from "@finveric/core/verify";
-import type { Tone } from "../shared/components.tsx";
 
 /** 긴 해시·주소·판매 ID를 앞뒤만 보여 준다. 전체 값은 title로 둔다. */
 export const short = (value: string, head = 6, tail = 4) =>
@@ -35,13 +34,6 @@ export const STATUS_LABELS: Readonly<Record<LedgerSaleStatus, string>> = {
   confirmed: "가입 확정",
   withdrawn: "철회",
 };
-/** 판매 상태 색은 판매사 콘솔과 같다(`shared/sales.ts`의 `STATUS_TONES`). 확정 전은 확인 대기 색이다. */
-export const STATUS_TONES: Readonly<Record<LedgerSaleStatus, Tone>> = {
-  subscribed: "subscribed",
-  confirmed: "success",
-  withdrawn: "danger",
-};
-
 export const REFERENCE_LABELS: Readonly<
   Record<VerificationReference["kind"], string>
 > = {

@@ -34,11 +34,13 @@ export function ApiKeys({
   load,
   busy,
   run,
+  applyKey,
 }: {
   keys: ApiKeyDto[];
   load: LoadState;
   busy: boolean;
   run: Run;
+  applyKey: (key: ApiKeyDto) => void;
 }) {
   const [name, setName] = useState("");
   const [issued, setIssued] = useState<IssuedApiKeyDto>();
@@ -58,35 +60,44 @@ export function ApiKeys({
   }, [issued]);
 
   const issue = async () => {
+    if (busy) return;
     if (!name.trim()) {
       setNameMissing(true);
       nameInput.current?.focus();
       return;
     }
     setIssuing(true);
-    const created = await run(
+    await run(
       "API 키를 발급하고 있습니다",
       () =>
         api<IssuedApiKeyDto>("/keys", {
           name: name.trim(),
         } satisfies IssueApiKeyRequest),
       "API 키를 발급했습니다. 이 화면을 떠나면 다시 볼 수 없습니다.",
+      (created) => {
+        const { key: _key, ...metadata } = created;
+        applyKey(metadata);
+        setIssued(created);
+        setCopy("");
+        setName("");
+      },
     );
     setIssuing(false);
-    if (!created) return;
-    setIssued(created);
-    setCopy("");
-    setName("");
   };
   const revoke = async (key: ApiKeyDto) => {
-    const revoked = await run(
+    await run(
       `${key.name} 키를 폐기하고 있습니다`,
       () => api<ApiKeyDto>(`/keys/${key.id}/revoke`, {}),
       `${key.name} 키를 폐기했습니다.`,
+      (revoked) => {
+        applyKey(revoked);
+        setIssued((current) =>
+          current?.id === revoked.id ? undefined : current,
+        );
+        // 폐기한 행의 버튼이 사라진다. 초점은 키 목록 제목으로 옮긴다.
+        focusElement("key-list-title");
+      },
     );
-    if (issued?.id === key.id) setIssued(undefined);
-    // 폐기한 행의 버튼이 사라진다. 초점은 키 목록 제목으로 옮긴다.
-    if (revoked) focusElement("key-list-title");
   };
   const copyKey = async (value: string) => {
     try {
@@ -172,6 +183,7 @@ export function ApiKeys({
               <input
                 ref={nameInput}
                 value={name}
+                readOnly={issuing}
                 maxLength={40}
                 placeholder="예: 증권사 앱 운영 서버"
                 onChange={(event) => {
