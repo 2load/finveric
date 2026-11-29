@@ -97,6 +97,10 @@ https://github.com/user-attachments/assets/77fd7db5-8fb3-4cfe-a8da-0db06e161c40
 
 ![가입과 검증 흐름](docs/assets/flow.png)
 
+### 답변을 공개하지 않는 진단 검증
+
+![설문 답변 원본은 블록체인 밖에 보관한다. 원장은 증명과 진단 결과를 검사한 뒤 기록한다. 감독기관은 원장의 증명을 다시 검증한다.](docs/assets/zkp-verification.png)
+
 ## 👥 팀원 소개
 
 <div align="center">

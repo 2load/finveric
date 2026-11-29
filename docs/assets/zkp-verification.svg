@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="574" viewBox="0 0 1040 574" role="img" aria-labelledby="title description" font-family="'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <title id="title">답변을 공개하지 않는 영지식증명 검증</title>
+  <desc id="description">FINVERIC은 설문 답변을 원장 밖에 보관하고, 총점은 판정을 계산할 때 쓴다. 영지식증명과 진단 결과를 받은 블록체인은 등록된 기준대로 계산한 결과인지 확인한 뒤 기록한다. 감독기관은 원장의 증명과 결과를 읽어 다시 검증한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#1F5BD7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="574" fill="#FFFFFF"/>
+  <rect x=".5" y=".5" width="1039" height="573" rx="20" fill="none" stroke="#E0E6EF"/>
+  <text x="36" y="61" fill="#182230" font-size="30" font-weight="700">내 답변을 공개하지 않고 블록체인에서 검증해요</text>
+
+  <path d="M36 125h344m211 0h413" fill="none" stroke="#E0E6EF"/>
+  <text x="36" y="112" fill="#182230" font-size="23" font-weight="700">블록체인 밖 · FINVERIC</text>
+  <text x="591" y="112" fill="#182230" font-size="23" font-weight="700">블록체인 원장</text>
+
+  <g aria-label="설문 원본은 FINVERIC에 보관">
+    <text x="36" y="159" fill="#455468" font-size="20">설문 답변을 받아 진단 결과와</text>
+    <text x="36" y="186" fill="#455468" font-size="20">영지식증명을 만들어요.</text>
+
+    <rect x="41" y="229" width="339" height="190" rx="12" fill="#EEF2F7" stroke="#E0E6EF"/>
+    <rect x="36" y="224" width="339" height="190" rx="12" fill="#FFFFFF" stroke="#6B7684"/>
+    <g transform="translate(55 243)" fill="none" stroke="#182230" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="9" width="16" height="13" rx="3"/>
+      <path d="M6 9V6a4 4 0 0 1 8 0v3m-4 5v3"/>
+    </g>
+    <text x="84" y="263" fill="#182230" font-size="21" font-weight="700">설문 답변 원본</text>
+
+    <path d="M54 278h303M54 321h303M54 364h303" fill="none" stroke="#E0E6EF"/>
+    <g fill="#455468" font-size="18">
+      <text x="54" y="306">연령 구간</text>
+      <text x="54" y="349">금융자산 대비 투자 비중</text>
+      <text x="54" y="392">투자 경험</text>
+    </g>
+    <g fill="#182230" aria-label="답변 가림 표시">
+      <rect x="298" y="294" width="59" height="12" rx="3"/>
+      <rect x="278" y="337" width="79" height="12" rx="3"/>
+      <rect x="288" y="380" width="69" height="12" rx="3"/>
+    </g>
+    <text x="36" y="451" fill="#455468" font-size="18">답변 원본은 따로 보관해요.</text>
+    <text x="36" y="476" fill="#455468" font-size="18">정확한 총점은 원장에 남기지 않아요.</text>
+  </g>
+
+  <g aria-label="영지식증명과 진단 결과를 원장에 제출">
+    <path d="M486 98v30m0 85v328" fill="none" stroke="#6B7684" stroke-opacity=".6" stroke-dasharray="4 5"/>
+    <text x="486" y="152" text-anchor="middle" fill="#1F5BD7" font-size="18" font-weight="700">영지식증명(ZKP)</text>
+    <path d="M397 173h177" fill="none" stroke="#1F5BD7" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="486" y="200" text-anchor="middle" fill="#1F5BD7" font-size="18">+ 진단 결과</text>
+  </g>
+
+  <g aria-label="블록체인에서 증명을 검사하고 진단 결과를 기록">
+    <g transform="translate(593 141)" fill="#FFFFFF" stroke="#6B7684" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m1 31 32-9 22 10v10L23 53 1 41Z M1 31l22 12 32-11M23 43v10"/>
+      <path d="m1 20 32-9 22 10v10L23 42 1 30Z M1 20l22 12 32-11M23 32v10"/>
+      <path d="m1 9 32-8 22 10v10L23 31 1 20Z M1 9l22 12 32-10M23 21v10"/>
+      <circle cx="51" cy="35" r="14" fill="#EDF4FF" stroke="#1F5BD7" stroke-width="1.5"/>
+      <path d="m45 35 4 4 8-9" fill="none" stroke="#1F5BD7" stroke-width="2"/>
+    </g>
+    <text x="672" y="157" fill="#182230" font-size="21" font-weight="700">원장의 검증 코드</text>
+    <text x="672" y="183" fill="#455468" font-size="19">등록된 기준대로 나온 결과인지</text>
+    <text x="672" y="207" fill="#455468" font-size="19">증명으로 검사해요.</text>
+
+    <path d="M602 224v21" fill="none" stroke="#1F5BD7" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="621" y="242" fill="#1F5BD7" font-size="18" font-weight="700">검증을 통과하면 기록</text>
+
+    <rect x="591" y="258" width="413" height="196" rx="12" fill="#F6F8FB" stroke="#E0E6EF"/>
+    <text x="611" y="288" fill="#182230" font-size="21" font-weight="700">원장 기록 예시</text>
+    <path d="M611 301h373m-373 36h373m-373 36h373m-373 36h373" fill="none" stroke="#E0E6EF"/>
+    <g fill="#455468" font-size="18">
+      <text x="611" y="326">투자성향</text>
+      <text x="611" y="362">권유 가능 위험등급</text>
+      <text x="611" y="398">고령 표시</text>
+      <text x="611" y="434">영지식증명</text>
+    </g>
+    <g fill="#182230" font-size="18" font-weight="700" text-anchor="end">
+      <text x="984" y="326">위험중립형</text>
+      <text x="984" y="362">3~6등급</text>
+      <text x="984" y="398">없음</text>
+      <text x="984" y="434">거래에 포함</text>
+    </g>
+  </g>
+
+  <path d="M591 475h413" fill="none" stroke="#E0E6EF"/>
+  <g transform="translate(594 491)" fill="none" stroke="#1F5BD7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="10" cy="10" r="8"/>
+    <path d="m16 16 7 7m-17-13 3 3 5-6"/>
+  </g>
+  <text x="628" y="511" fill="#182230" font-size="21" font-weight="700">감독기관</text>
+  <text x="591" y="543" fill="#455468" font-size="19">원장에서 증명과 결과를 읽어 다시 검증해요.</text>
+</svg>
